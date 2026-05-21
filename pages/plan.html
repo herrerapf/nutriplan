@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NutriPlan — Plan semanal</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/plan.css">
+</head>
+<body>
+
+  <nav class="sidebar">
+    <div class="sidebar-top">
+      <div class="sidebar-logo">
+        <svg width="32" height="32" viewBox="0 0 40 40" fill="none">
+          
+          
+          
+          
+        </svg>
+        <span>NutriPlan</span>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-item">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="6" height="6" rx="1.5"/><rect x="10" y="2" width="6" height="6" rx="1.5"/><rect x="2" y="10" width="6" height="6" rx="1.5"/><rect x="10" y="10" width="6" height="6" rx="1.5"/></svg>
+          <span>Dashboard</span>
+        </a>
+        <a href="plan.html" class="nav-item active">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="14" height="13" rx="2"/><path d="M6 1v4M12 1v4M2 8h14"/></svg>
+          <span>Plan semanal</span>
+        </a>
+        <a href="recipes.html" class="nav-item">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 2v5M6 4c0 2 1.5 3 3 3s3-1 3-3"/><path d="M4 10h10l-1 6H5l-1-6z"/></svg>
+          <span>Recetas</span>
+        </a>
+        <a href="shopping.html" class="nav-item">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 3h2l2.5 8h7l2-5H6"/><circle cx="7.5" cy="14.5" r="1.5"/><circle cx="13.5" cy="14.5" r="1.5"/></svg>
+          <span>Compras</span>
+        </a>
+        <a href="history.html" class="nav-item">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="9" r="7"/><path d="M9 5v4l3 2"/></svg>
+          <span>Historial</span>
+        </a>
+      </nav>
+    </div>
+    <div class="sidebar-bottom">
+      <div class="user-card" id="user-card"></div>
+      <button class="btn-logout" onclick="logout()">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 14H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h3M10 11l3-3-3-3M13 8H6"/></svg>
+        Cerrar sesión
+      </button>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <header class="page-header">
+      <div>
+        <h1>Plan semanal</h1>
+        <p class="header-sub">Planifica tus comidas y monitorea tu balance nutricional.</p>
+      </div>
+      <div class="header-actions">
+        <div class="week-nav">
+          <button onclick="changeWeek(-1)">&#8592;</button>
+          <span id="week-label"></span>
+          <button onclick="changeWeek(1)">&#8594;</button>
+        </div>
+        <button class="btn-outline" onclick="clearWeek()">Limpiar semana</button>
+        <button class="btn-primary-sm" onclick="generateShopping()">Generar lista de compras</button>
+      </div>
+    </header>
+
+    <div class="legend-bar">
+      <div class="legend-item"><div class="ldot" style="background:#4A9B6F"></div>Óptimo (≥80%)</div>
+      <div class="legend-item"><div class="ldot" style="background:#C48A2A"></div>Mejorable (50–79%)</div>
+      <div class="legend-item"><div class="ldot" style="background:#B85050"></div>Desequilibrado (&lt;50%)</div>
+      <div class="legend-item"><div class="ldot" style="background:#9BB8CC"></div>Sin planear</div>
+    </div>
+
+    <div class="plan-grid-wrap">
+      <div class="plan-grid" id="plan-grid"></div>
+    </div>
+
+    <div class="day-detail-panel" id="day-detail" style="display:none">
+      <div class="detail-header">
+        <h3 id="detail-title"></h3>
+        <button onclick="closeDetail()">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="3" y1="3" x2="13" y2="13"/><line x1="13" y1="3" x2="3" y2="13"/></svg>
+        </button>
+      </div>
+      <div id="detail-content"></div>
+    </div>
+  </main>
+
+  <div class="modal-overlay" id="meal-modal" style="display:none">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-title">Agregar comida</h3>
+        <button onclick="closeModal()">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="3" y1="3" x2="13" y2="13"/><line x1="13" y1="3" x2="3" y2="13"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="recipe-search">
+          <input type="text" id="recipe-search" placeholder="Buscar receta..." oninput="searchRecipes(this.value)">
+        </div>
+        <div id="recipe-results"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/db.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/plan.js"></script>
+</body>
+</html>
